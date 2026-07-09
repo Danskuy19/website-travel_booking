@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gallery — Wanderly</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="stylesheet" href="../css/variables.css" />
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/components.css" />
+<link rel="stylesheet" href="../css/animation.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+  <div class="preloader"><i class="fa-solid fa-plane-departure preloader-plane"></i></div>
+  <div class="offline-banner"><i class="fa-solid fa-wifi"></i> Anda sedang offline</div>
+  <div class="scroll-progress"></div>
+
+  <header class="navbar scrolled">
+    <div class="container">
+      <a href="../index.html" class="logo"><span class="logo-icon"><i class="fa-solid fa-plane"></i></span><span class="logo-text">Wanderly</span></a>
+      <nav class="nav-menu">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="destinations.html" class="nav-link">Destinations</a>
+        <a href="hotels.html" class="nav-link">Hotels</a>
+        <a href="packages.html" class="nav-link">Packages</a>
+        <a href="gallery.html" class="nav-link active">Gallery</a>
+        <a href="booking.html" class="nav-link">Booking</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" data-open-search aria-label="Cari"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="theme-toggle" id="themeToggle"><span class="theme-toggle-thumb"><i class="fa-solid fa-moon"></i></span></button>
+        <button class="btn btn-primary btn-sm" data-open-login>Login</button>
+        <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:calc(var(--navbar-height) + var(--space-12));">
+    <div class="container">
+      <div class="section-head" data-reveal="fade-up">
+        <span class="eyebrow">Galeri</span>
+        <h1 class="section-title">Momen <span class="text-gradient">Perjalanan</span></h1>
+        <p class="section-subtitle">Koleksi foto destinasi terbaik dari para traveler kami. Klik untuk memperbesar.</p>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container"><div class="footer-bottom">&copy; 2026 Wanderly. All rights reserved.</div></div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>
+  <button class="chat-fab" aria-label="Chat"><i class="fa-solid fa-comment-dots"></i></button>
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-box">
+      <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <h3 class="modal-title">Selamat Datang Kembali</h3>
+      <p class="modal-subtitle">Masuk untuk mengakses booking dan favorit Anda.</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" name="email" class="form-control" placeholder="nama@email.com" required />
+          <div class="invalid-feedback">Masukkan email yang valid</div>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" name="password" class="form-control" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="search-modal-overlay" id="quickSearchModal">
+    <div class="search-modal">
+      <input type="text" class="search-modal-input" placeholder="Cari destinasi..." />
+      <div class="search-modal-results"></div>
+      <div class="search-modal-hint">
+        <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigasi &nbsp; <kbd>Enter</kbd> pilih</span>
+        <span class="search-modal-close-hint" style="cursor:pointer;"><kbd>Esc</kbd> tutup</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

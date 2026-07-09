@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Booking — Wanderly</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="stylesheet" href="../css/variables.css" />
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/components.css" />
+<link rel="stylesheet" href="../css/animation.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+  <div class="preloader"><i class="fa-solid fa-plane-departure preloader-plane"></i></div>
+  <div class="offline-banner"><i class="fa-solid fa-wifi"></i> Anda sedang offline</div>
+  <div class="scroll-progress"></div>
+
+  <header class="navbar scrolled">
+    <div class="container">
+      <a href="../index.html" class="logo"><span class="logo-icon"><i class="fa-solid fa-plane"></i></span><span class="logo-text">Wanderly</span></a>
+      <nav class="nav-menu">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="destinations.html" class="nav-link">Destinations</a>
+        <a href="hotels.html" class="nav-link">Hotels</a>
+        <a href="packages.html" class="nav-link">Packages</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="booking.html" class="nav-link active">Booking</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" data-open-search aria-label="Cari"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="theme-toggle" id="themeToggle"><span class="theme-toggle-thumb"><i class="fa-solid fa-moon"></i></span></button>
+        <button class="btn btn-primary btn-sm" data-open-login>Login</button>
+        <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:calc(var(--navbar-height) + var(--space-12));">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:var(--space-8);" data-reveal="fade-up">
+        <span class="eyebrow">Booking</span>
+        <h1 class="section-title">Lengkapi Data <span class="text-gradient">Pemesanan</span></h1>
+        <p class="section-subtitle">Isi form di bawah untuk memesan hotel pilihan Anda. Data akan tersimpan di perangkat ini.</p>
+      </div>
+
+      <div style="max-width:720px; margin:0 auto; background:var(--color-card); border:1px solid var(--color-border); border-radius:var(--radius-lg); padding:var(--space-8);" data-reveal="scale">
+        <form id="bookingForm" novalidate>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-4);">
+            <div class="form-group">
+              <label for="bName">Nama Lengkap</label>
+              <input type="text" id="bName" name="name" class="form-control" placeholder="Nama Anda" required />
+              <div class="invalid-feedback">Nama wajib diisi</div>
+            </div>
+            <div class="form-group">
+              <label for="bEmail">Email</label>
+              <input type="email" id="bEmail" name="email" class="form-control" placeholder="nama@email.com" required />
+              <div class="invalid-feedback">Email tidak valid</div>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-4);">
+            <div class="form-group">
+              <label for="bPhone">Nomor HP</label>
+              <input type="tel" id="bPhone" name="phone" class="form-control" placeholder="08123456789" required />
+              <div class="invalid-feedback">Nomor HP tidak valid</div>
+            </div>
+            <div class="form-group">
+              <label for="bDestination">Destinasi</label>
+              <input type="text" id="bDestination" name="destination" class="form-control" placeholder="Contoh: Bali" required />
+              <div class="invalid-feedback">Destinasi wajib diisi</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="bHotel">Hotel</label>
+            <select id="bHotel" name="hotel" class="form-control" required></select>
+            <div class="invalid-feedback">Pilih salah satu hotel</div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:var(--space-4);">
+            <div class="form-group">
+              <label for="bCheckin">Check In</label>
+              <input type="date" id="bCheckin" name="checkin" class="form-control" required />
+              <div class="invalid-feedback">Wajib diisi</div>
+            </div>
+            <div class="form-group">
+              <label for="bCheckout">Check Out</label>
+              <input type="date" id="bCheckout" name="checkout" class="form-control" required />
+              <div class="invalid-feedback">Harus setelah check-in</div>
+            </div>
+            <div class="form-group">
+              <label for="bGuests">Jumlah Tamu</label>
+              <input type="number" id="bGuests" name="guests" class="form-control" min="1" value="2" required />
+              <div class="invalid-feedback">Minimal 1 tamu</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="bRequest">Permintaan Khusus (opsional)</label>
+            <textarea id="bRequest" name="request" class="form-control" placeholder="Contoh: kamar non-smoking, lantai atas, dll."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Konfirmasi Booking</button>
+        </form>
+      </div>
+
+      <!-- ============ BOOKING HISTORY ============ -->
+      <div style="max-width:820px; margin:var(--space-24) auto 0;">
+        <div class="section-head" style="margin-bottom:var(--space-8); text-align:left; max-width:none;" data-reveal="fade-up">
+          <span class="eyebrow">Riwayat</span>
+          <h2 class="section-title" style="font-size:var(--fs-xl);">Riwayat Booking Saya</h2>
+        </div>
+        <input type="text" id="bookingSearchInput" class="form-control" placeholder="Cari riwayat booking (nama, destinasi, hotel)..." style="margin-bottom:var(--space-6);" />
+        <div id="bookingHistoryList"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container"><div class="footer-bottom">&copy; 2026 Wanderly. All rights reserved.</div></div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>
+  <button class="chat-fab" aria-label="Chat"><i class="fa-solid fa-comment-dots"></i></button>
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-box">
+      <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <h3 class="modal-title">Selamat Datang Kembali</h3>
+      <p class="modal-subtitle">Masuk untuk mengakses booking dan favorit Anda.</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" name="email" class="form-control" placeholder="nama@email.com" required />
+          <div class="invalid-feedback">Masukkan email yang valid</div>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" name="password" class="form-control" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="search-modal-overlay" id="quickSearchModal">
+    <div class="search-modal">
+      <input type="text" class="search-modal-input" placeholder="Cari destinasi..." />
+      <div class="search-modal-results"></div>
+      <div class="search-modal-hint">
+        <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigasi &nbsp; <kbd>Enter</kbd> pilih</span>
+        <span class="search-modal-close-hint" style="cursor:pointer;"><kbd>Esc</kbd> tutup</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

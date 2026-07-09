@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hotels — Wanderly</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="stylesheet" href="../css/variables.css" />
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/components.css" />
+<link rel="stylesheet" href="../css/animation.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+  <div class="preloader"><i class="fa-solid fa-plane-departure preloader-plane"></i></div>
+  <div class="offline-banner"><i class="fa-solid fa-wifi"></i> Anda sedang offline</div>
+  <div class="scroll-progress"></div>
+
+  <header class="navbar scrolled">
+    <div class="container">
+      <a href="../index.html" class="logo"><span class="logo-icon"><i class="fa-solid fa-plane"></i></span><span class="logo-text">Wanderly</span></a>
+      <nav class="nav-menu">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="destinations.html" class="nav-link">Destinations</a>
+        <a href="hotels.html" class="nav-link active">Hotels</a>
+        <a href="packages.html" class="nav-link">Packages</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="booking.html" class="nav-link">Booking</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" data-open-search aria-label="Cari"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="theme-toggle" id="themeToggle"><span class="theme-toggle-thumb"><i class="fa-solid fa-moon"></i></span></button>
+        <button class="btn btn-primary btn-sm" data-open-login>Login</button>
+        <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:calc(var(--navbar-height) + var(--space-12));">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:var(--space-8);" data-reveal="fade-up">
+        <span class="eyebrow">Akomodasi</span>
+        <h1 class="section-title">Cari <span class="text-gradient">Hotel</span> Terbaik</h1>
+        <p class="section-subtitle">Filter berdasarkan harga, rating bintang, dan fasilitas.</p>
+      </div>
+
+      <div class="filter-layout">
+        <aside class="filter-panel" id="hotelFilter">
+          <div class="filter-block">
+            <div class="filter-block-title">Harga Maksimal / malam <button type="button" data-reset-filter style="font-size:var(--fs-xs); color:var(--color-primary); font-weight:500;">Reset</button></div>
+            <input type="range" class="range-slider" name="maxPrice" min="500000" max="3500000" step="50000" value="3500000" />
+            <div style="font-size:var(--fs-sm); margin-top:var(--space-2);" data-price-label>Rp 3.500.000</div>
+          </div>
+
+          <div class="filter-block">
+            <div class="filter-block-title">Rating Bintang</div>
+            <label class="filter-option"><input type="radio" name="stars" value="5" /> 5 Bintang</label>
+            <label class="filter-option"><input type="radio" name="stars" value="4" /> 4 Bintang ke atas</label>
+            <label class="filter-option"><input type="radio" name="stars" value="3" /> 3 Bintang ke atas</label>
+          </div>
+
+          <div class="filter-block">
+            <div class="filter-block-title">Fasilitas</div>
+            <label class="filter-option"><input type="checkbox" data-facility="wifi" /> WiFi</label>
+            <label class="filter-option"><input type="checkbox" data-facility="pool" /> Swimming Pool</label>
+            <label class="filter-option"><input type="checkbox" data-facility="breakfast" /> Breakfast</label>
+            <label class="filter-option"><input type="checkbox" data-facility="parking" /> Parking</label>
+            <label class="filter-option"><input type="checkbox" data-facility="pet" /> Pet Friendly</label>
+          </div>
+        </aside>
+
+        <div>
+          <div class="results-grid" id="fullHotelsGrid"></div>
+          <div class="empty-state" id="hotelEmptyState" style="display:none;">
+            <i class="fa-regular fa-face-frown"></i>
+            <p>Tidak ada hotel yang cocok dengan filter ini.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container"><div class="footer-bottom">&copy; 2026 Wanderly. All rights reserved.</div></div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>
+  <button class="chat-fab" aria-label="Chat"><i class="fa-solid fa-comment-dots"></i></button>
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-box">
+      <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <h3 class="modal-title">Selamat Datang Kembali</h3>
+      <p class="modal-subtitle">Masuk untuk mengakses booking dan favorit Anda.</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" name="email" class="form-control" placeholder="nama@email.com" required />
+          <div class="invalid-feedback">Masukkan email yang valid</div>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" name="password" class="form-control" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="search-modal-overlay" id="quickSearchModal">
+    <div class="search-modal">
+      <input type="text" class="search-modal-input" placeholder="Cari destinasi..." />
+      <div class="search-modal-results"></div>
+      <div class="search-modal-hint">
+        <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigasi &nbsp; <kbd>Enter</kbd> pilih</span>
+        <span class="search-modal-close-hint" style="cursor:pointer;"><kbd>Esc</kbd> tutup</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import '../js/app.js';
+    import { hotelCardHTML, attachFavoriteHandlers, filterHotels } from '../js/filter.js';
+    import { formatCurrency } from '../js/utils.js';
+
+    const grid = document.querySelector('#fullHotelsGrid');
+    const emptyState = document.querySelector('#hotelEmptyState');
+    const panel = document.querySelector('#hotelFilter');
+    const params = new URLSearchParams(window.location.search);
+
+    function draw(filters = {}) {
+      const results = filterHotels(filters);
+      grid.innerHTML = results.map(hotelCardHTML).join('');
+      emptyState.style.display = results.length ? 'none' : 'block';
+      attachFavoriteHandlers(grid);
+    }
+
+    draw(params.get('dest') ? { destinationId: params.get('dest') } : {});
+
+    const priceRange = panel.querySelector('[name="maxPrice"]');
+    const priceLabel = panel.querySelector('[data-price-label]');
+
+    function collectAndDraw() {
+      const facilities = Array.from(panel.querySelectorAll('input[type="checkbox"]:checked')).map((cb) => cb.dataset.facility);
+      const stars = panel.querySelector('input[name="stars"]:checked')?.value;
+      draw({
+        maxPrice: Number(priceRange.value),
+        facilities,
+        minStars: stars ? Number(stars) : undefined,
+        destinationId: params.get('dest') || undefined,
+      });
+    }
+
+    priceRange.addEventListener('input', () => {
+      priceLabel.textContent = formatCurrency(Number(priceRange.value));
+      collectAndDraw();
+    });
+    panel.querySelectorAll('input[type="checkbox"], input[name="stars"]').forEach((el) => el.addEventListener('change', collectAndDraw));
+
+    panel.querySelector('[data-reset-filter]').addEventListener('click', () => {
+      panel.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach((el) => { el.checked = false; });
+      priceRange.value = priceRange.max;
+      priceLabel.textContent = formatCurrency(Number(priceRange.max));
+      draw({});
+    });
+  </script>
+</body>
+</html>

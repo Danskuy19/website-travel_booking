@@ -1,0 +1,146 @@
+/* ===================================================
+   ANIMATION.CSS — Reveal + micro-interaction animations
+   =================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --- Scroll Reveal base states (toggled via IntersectionObserver in app.js) --- */
+[data-reveal] {
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+[data-reveal='fade-up'] { transform: translateY(36px); }
+[data-reveal='fade-down'] { transform: translateY(-36px); }
+[data-reveal='fade-left'] { transform: translateX(-36px); }
+[data-reveal='fade-right'] { transform: translateX(36px); }
+[data-reveal='scale'] { transform: scale(0.9); }
+[data-reveal='fade'] { transform: none; }
+
+[data-reveal].revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stagger children with data-reveal-group */
+[data-reveal-group] > [data-reveal]:nth-child(1) { transition-delay: 0s; }
+[data-reveal-group] > [data-reveal]:nth-child(2) { transition-delay: 0.08s; }
+[data-reveal-group] > [data-reveal]:nth-child(3) { transition-delay: 0.16s; }
+[data-reveal-group] > [data-reveal]:nth-child(4) { transition-delay: 0.24s; }
+[data-reveal-group] > [data-reveal]:nth-child(5) { transition-delay: 0.32s; }
+[data-reveal-group] > [data-reveal]:nth-child(6) { transition-delay: 0.4s; }
+
+/* --- Hover Lift (generic utility) --- */
+.hover-lift {
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* --- Animated gradient background --- */
+.animated-gradient {
+  background: linear-gradient(-45deg, #2563eb, #38bdf8, #1d4ed8, #0ea5e9);
+  background-size: 300% 300%;
+  animation: gradientShift 12s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* --- Parallax layers (transform driven by JS scroll listener) --- */
+.parallax-layer {
+  will-change: transform;
+}
+
+/* --- Fade in page transition --- */
+body.page-enter {
+  animation: pageFadeIn 0.6s ease both;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Float animation (decorative blobs / icons) --- */
+.float {
+  animation: floatY 4s ease-in-out infinite;
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+/* --- Shake (form validation error) --- */
+.shake {
+  animation: shakeX 0.4s ease;
+}
+
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+/* --- Counter pop --- */
+@keyframes popIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.pop-in {
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* --- Ripple button click effect --- */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: scale(0);
+  animation: rippleAnim 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes rippleAnim {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* --- Loading spinner --- */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

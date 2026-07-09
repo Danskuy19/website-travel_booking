@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wanderly — Temukan & Pesan Perjalanan Impianmu</title>
+<meta name="description" content="Wanderly adalah platform travel booking premium untuk mencari destinasi, hotel, dan paket liburan terbaik dengan harga bersahabat." />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<!-- CSS -->
+<link rel="stylesheet" href="css/variables.css" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/components.css" />
+<link rel="stylesheet" href="css/animation.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" aria-hidden="true">
+    <i class="fa-solid fa-plane-departure preloader-plane"></i>
+  </div>
+
+  <!-- ============ OFFLINE BANNER ============ -->
+  <div class="offline-banner"><i class="fa-solid fa-wifi"></i> Anda sedang offline — sebagian fitur mungkin tidak berfungsi</div>
+
+  <!-- ============ SCROLL PROGRESS ============ -->
+  <div class="scroll-progress"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" data-transparent-hero="true">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-plane"></i></span>
+        <span class="logo-text">Wanderly</span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="pages/destinations.html" class="nav-link">Destinations</a>
+        <a href="pages/hotels.html" class="nav-link">Hotels</a>
+        <a href="pages/packages.html" class="nav-link">Packages</a>
+        <a href="pages/gallery.html" class="nav-link">Gallery</a>
+        <a href="pages/booking.html" class="nav-link">Booking</a>
+        <a href="pages/about.html" class="nav-link">About</a>
+        <a href="pages/contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" data-open-search aria-label="Cari (Ctrl+K)"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Ganti mode gelap/terang">
+          <span class="theme-toggle-thumb"><i class="fa-solid fa-moon"></i></span>
+        </button>
+        <button class="btn btn-primary btn-sm" data-open-login>Login</button>
+        <button class="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="hero-slider">
+      <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1600&q=80')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=1600&q=80')"></div>
+    </div>
+
+    <div class="container hero-content">
+      <div class="hero-eyebrow"><i class="fa-solid fa-sparkles"></i> Dipercaya 15.000+ Traveler</div>
+      <h1 class="hero-title">Jelajahi Dunia, Pesan Tanpa Ribet</h1>
+      <p class="hero-subtitle">Temukan destinasi impian, hotel terbaik, dan paket liburan dengan harga bersaing — semua dalam satu platform.</p>
+
+      <div class="hero-actions">
+        <a href="#destinations" class="btn btn-primary">Explore Destinations <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="pages/packages.html" class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.5);">Lihat Paket Liburan</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-number"><span data-count-to="15000" data-count-suffix="+">0</span></div>
+          <div class="stat-label">Happy Travelers</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number"><span data-count-to="500" data-count-suffix="+">0</span></div>
+          <div class="stat-label">Destinations</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number"><span data-count-to="1200" data-count-suffix="+">0</span></div>
+          <div class="stat-label">Hotels</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number"><span data-count-to="98" data-count-suffix="%">0</span></div>
+          <div class="stat-label">Satisfaction</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-dots">
+      <span class="hero-dot active"></span>
+      <span class="hero-dot"></span>
+      <span class="hero-dot"></span>
+    </div>
+  </section>
+
+  <!-- ============ SEARCH BOOKING FORM ============ -->
+  <div class="container">
+    <div class="search-card">
+      <form id="searchForm" class="search-form" novalidate>
+        <div class="field-group" style="position:relative;">
+          <label class="field-label" for="destination"><i class="fa-solid fa-location-dot"></i> Destinasi</label>
+          <input type="text" id="destination" name="destination" placeholder="Mau ke mana?" autocomplete="off" />
+          <div class="autocomplete-list" id="destinationAutocomplete"></div>
+          <span class="field-error">Wajib diisi</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="checkin"><i class="fa-regular fa-calendar"></i> Check In</label>
+          <input type="date" id="checkin" name="checkin" />
+          <span class="field-error">Wajib diisi</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="checkout"><i class="fa-regular fa-calendar"></i> Check Out</label>
+          <input type="date" id="checkout" name="checkout" />
+          <span class="field-error">Wajib diisi</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="guests"><i class="fa-solid fa-user-group"></i> Tamu</label>
+          <input type="number" id="guests" name="guests" min="1" value="2" />
+          <span class="field-error">Minimal 1</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary search-submit" aria-label="Cari"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ PROMO BANNER ============ -->
+  <div class="promo-banner">
+    <div class="promo-track">
+      <span><i class="fa-solid fa-tag"></i> Diskon hingga 40% untuk booking hotel di Bali</span>
+      <span><i class="fa-solid fa-gift"></i> Gratis biaya pembatalan untuk semua paket liburan</span>
+      <span><i class="fa-solid fa-plane"></i> Promo tiket pesawat domestik mulai Rp 350rb</span>
+      <span><i class="fa-solid fa-tag"></i> Diskon hingga 40% untuk booking hotel di Bali</span>
+      <span><i class="fa-solid fa-gift"></i> Gratis biaya pembatalan untuk semua paket liburan</span>
+      <span><i class="fa-solid fa-plane"></i> Promo tiket pesawat domestik mulai Rp 350rb</span>
+    </div>
+  </div>
+
+  <!-- ============ POPULAR DESTINATIONS ============ -->
+  <section class="section" id="destinations">
+    <div class="container">
+      <div class="section-head" data-reveal="fade-up">
+        <span class="eyebrow">Destinasi Pilihan</span>
+        <h2 class="section-title">Destinasi <span class="text-gradient">Terpopuler</span></h2>
+        <p class="section-subtitle">Tempat-tempat favorit yang paling banyak dikunjungi traveler bulan ini.</p>
+      </div>
+      <div class="results-grid" id="destinationsGrid"></div>
+      <div style="text-align:center; margin-top:var(--space-12);">
+        <a href="pages/destinations.html" class="btn btn-outline">Lihat Semua Destinasi</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COUNTDOWN PROMO ============ -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="cta-section animated-gradient" style="color:#fff; border:none;" data-reveal="scale">
+        <span class="eyebrow" style="background:rgba(255,255,255,0.2); color:#fff;"><i class="fa-solid fa-bolt"></i> Flash Sale</span>
+        <h2 class="section-title" style="color:#fff;">Promo Liburan Akhir Tahun</h2>
+        <p style="opacity:0.9; margin-bottom:var(--space-6);">Buruan booking sebelum promo berakhir!</p>
+        <div class="countdown" id="promoCountdown" style="justify-content:center;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED HOTELS ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal="fade-up">
+        <span class="eyebrow">Akomodasi Terbaik</span>
+        <h2 class="section-title">Hotel <span class="text-gradient">Rekomendasi</span></h2>
+        <p class="section-subtitle">Pilihan hotel dengan rating tinggi dan fasilitas lengkap.</p>
+      </div>
+      <div class="results-grid" id="hotelsGrid"></div>
+      <div style="text-align:center; margin-top:var(--space-12);">
+        <a href="pages/hotels.html" class="btn btn-outline">Lihat Semua Hotel</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATISTICS ============ -->
+  <section class="section stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-box" data-reveal="fade-up">
+          <div class="stat-number"><span data-count-to="15000" data-count-suffix="+">0</span></div>
+          <div class="stat-label">Happy Travelers</div>
+        </div>
+        <div class="stat-box" data-reveal="fade-up">
+          <div class="stat-number"><span data-count-to="500" data-count-suffix="+">0</span></div>
+          <div class="stat-label">Destinations</div>
+        </div>
+        <div class="stat-box" data-reveal="fade-up">
+          <div class="stat-number"><span data-count-to="1200" data-count-suffix="+">0</span></div>
+          <div class="stat-label">Hotels</div>
+        </div>
+        <div class="stat-box" data-reveal="fade-up">
+          <div class="stat-number"><span data-count-to="98" data-count-suffix="%">0</span></div>
+          <div class="stat-label">Customer Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WEATHER + CURRENCY WIDGETS ============ -->
+  <section class="section" style="padding-bottom:0;">
+    <div class="container" style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-6);">
+      <div data-reveal="fade-right">
+        <h3 style="margin-bottom:var(--space-4); font-weight:600;"><i class="fa-solid fa-cloud-sun"></i> Cuaca Destinasi</h3>
+        <select id="weatherCitySelect" class="form-control" style="margin-bottom:var(--space-4);">
+          <option>Bali</option>
+          <option>Yogyakarta</option>
+          <option>Bangkok</option>
+          <option>Tokyo</option>
+          <option>Paris</option>
+          <option>Singapura</option>
+          <option>Seoul</option>
+          <option>Labuan Bajo</option>
+        </select>
+        <div class="weather-widget" id="weatherWidget"></div>
+      </div>
+
+      <div data-reveal="fade-left">
+        <h3 style="margin-bottom:var(--space-4); font-weight:600;"><i class="fa-solid fa-money-bill-transfer"></i> Konversi Mata Uang</h3>
+        <div class="currency-converter" id="currencyConverter">
+          <input type="number" name="amount" value="1000000" min="0" class="form-control" style="flex:1;" />
+          <select name="from" class="form-control">
+            <option value="IDR" selected>IDR</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="SGD">SGD</option>
+            <option value="JPY">JPY</option>
+          </select>
+          <i class="fa-solid fa-arrow-right-arrow-left"></i>
+          <select name="to" class="form-control">
+            <option value="USD" selected>USD</option>
+            <option value="IDR">IDR</option>
+            <option value="EUR">EUR</option>
+            <option value="SGD">SGD</option>
+            <option value="JPY">JPY</option>
+          </select>
+        </div>
+        <p style="margin-top:var(--space-3); font-weight:600;">Hasil: <span data-convert-result>-</span></p>
+        <p style="font-size:var(--fs-xs); color:var(--color-text-muted); margin-top:var(--space-2);">*Kurs demo statis, bukan data real-time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal="fade-up">
+        <span class="eyebrow">Testimoni</span>
+        <h2 class="section-title">Kata Mereka Tentang <span class="text-gradient">Wanderly</span></h2>
+      </div>
+      <div class="testimonial-slider">
+        <div class="testimonial-track"></div>
+      </div>
+      <div class="testimonial-dots"></div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" style="background:var(--color-bg-alt);">
+    <div class="container" style="max-width:760px;">
+      <div class="section-head" data-reveal="fade-up">
+        <span class="eyebrow">FAQ</span>
+        <h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
+      </div>
+      <div id="faqAccordion"></div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER CTA ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-section" data-reveal="scale">
+        <span class="eyebrow"><i class="fa-solid fa-envelope"></i> Newsletter</span>
+        <h2 class="section-title">Dapatkan Promo Eksklusif</h2>
+        <p class="section-subtitle">Berlangganan dan jadi yang pertama tahu penawaran terbaik kami.</p>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Masukkan email Anda" required />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-plane"></i></span>
+            <span class="logo-text" style="color:#fff;">Wanderly</span>
+          </a>
+          <p>Platform travel booking premium yang membantu Anda merencanakan perjalanan tak terlupakan ke seluruh dunia.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Youtube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Jelajahi</h4>
+          <ul class="footer-links">
+            <li><a href="pages/destinations.html">Destinations</a></li>
+            <li><a href="pages/hotels.html">Hotels</a></li>
+            <li><a href="pages/packages.html">Packages</a></li>
+            <li><a href="pages/gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Perusahaan</h4>
+          <ul class="footer-links">
+            <li><a href="pages/about.html">About Us</a></li>
+            <li><a href="pages/testimonials.html">Testimonials</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
+            <li><a href="pages/booking.html">Booking History</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-newsletter">
+          <h4 class="footer-title">Newsletter</h4>
+          <p style="font-size:var(--fs-sm); opacity:0.75; margin-bottom:var(--space-4);">Info promo langsung ke email Anda.</p>
+          <form class="newsletter-form" style="margin:0;">
+            <input type="email" placeholder="Email Anda" required />
+            <button type="submit" class="btn btn-primary btn-sm">Kirim</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 Wanderly. All rights reserved. Dibuat dengan <i class="fa-solid fa-heart" style="color:var(--color-danger);"></i> untuk para traveler.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ FLOATING WIDGETS ============ -->
+  <button class="back-to-top" aria-label="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>
+  <button class="chat-fab" aria-label="Chat dengan kami"><i class="fa-solid fa-comment-dots"></i></button>
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- ============ LOGIN MODAL (dummy) ============ -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-box">
+      <button class="modal-close" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+      <h3 class="modal-title">Selamat Datang Kembali</h3>
+      <p class="modal-subtitle">Masuk untuk mengakses booking dan favorit Anda.</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" name="email" class="form-control" placeholder="nama@email.com" required />
+          <div class="invalid-feedback">Masukkan email yang valid</div>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" name="password" class="form-control" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ QUICK SEARCH MODAL (Ctrl+K) ============ -->
+  <div class="search-modal-overlay" id="quickSearchModal">
+    <div class="search-modal">
+      <input type="text" class="search-modal-input" placeholder="Cari destinasi... (contoh: Bali, Tokyo)" />
+      <div class="search-modal-results"></div>
+      <div class="search-modal-hint">
+        <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigasi &nbsp; <kbd>Enter</kbd> pilih</span>
+        <span class="search-modal-close-hint" style="cursor:pointer;"><kbd>Esc</kbd> tutup</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
